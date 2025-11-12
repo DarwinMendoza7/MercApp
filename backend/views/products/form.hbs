@@ -1,0 +1,82 @@
+<div class="page-header">
+    <h1>{{#if isEdit}}Editar Producto{{else}}Crear Producto{{/if}}</h1>
+        <a href="/products" class="btn btn-secondary"><- Volver</a>
+</div>
+
+<div class="form-container">
+    {{#if errors}}
+    <div class="alert alert-error">
+        <ul>
+            {{#each errors}}
+            <li>{{this.msg}}</li>
+            {{/each}}
+        </ul>
+    </div>
+    {{/if}}
+
+    <form action="/products/{{#if isEdit}}edit/{{product._id}}{{else}}create{{/if}}"
+
+    method="POST"
+    enctype="multipart/form-data"
+    class="product-form">
+    
+    <div class="form-group">
+        <label for="nombre">Nombre del Producto *</label>
+        <input
+        type="text"
+        id="nombre"
+        name="nombre"
+        value="{{product.nombre}}"
+        required
+        placeholder="Ej: Laptop Dell Inspiron">
+    </div>
+
+    <div class="form-group">
+        <label for="precio">Precio *</label>
+        <input
+        type="number"
+        id="precio"
+        name="precio"
+        value="{{product.precio}}"
+        step="0.01"
+        min="0"
+        required
+        placeholder="Ej:899.99">
+    </div>
+
+    <div class="form-group">
+        <label for="descripcion">Descripción *</label>
+        <textarea
+        id="descripcion"
+        name="descripcion"
+        rows="4"
+        required
+        placeholder="Describe el producto...">{{product.descripcion}}</textarea>
+    </div>
+
+    <div class="form-group">
+        <label for="imagen">Imagen del Producto</label>
+        {{#if product.imagen}}
+            <div class="current-image">
+                <img src="/uploads/{{product.imagen}}" alt="Imagen actual" style="max-width: 200px;">
+                <p><small>Imagen actual. Sube una nueva para reemplazarla</small></p>
+            </div>
+            {{/if}}
+            <input
+            type="file"
+            id="imagen"
+            name="imagen"
+            accept="image/jpeg, image/jpg, image/png, image/gif">
+            <small>Formatos permitidos: JPG, PNG, GIF. Tamaño máximo: 5MB</small>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary">
+            {{#if isEdit}}Actualizar Producto{{else}}Crear Producto{{/if}}
+        </button>
+        <a href="/products" class="btn btn-secondary">Cancelar</a>
+    </div>
+
+    </form>
+
+</div>
