@@ -19,6 +19,15 @@ const productSchema = new mongoose.Schema({
     imagen:{
         type: String,
         default: 'default.jpg'
+    },
+    categoryId: {
+        type: Number,
+        default: 1 //1 = Todos / Sin categoría
+    },
+    stock: {
+        type: Number,
+        default: 0,
+        min: [0, 'El stock no puede ser negativo']
     }
 }, {
     timestamps: true

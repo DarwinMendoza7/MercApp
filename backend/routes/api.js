@@ -64,6 +64,8 @@ router.get('/products', async (req, res) => {
             descripcion: product.descripcion,
             imagen: product.imagen,
             imageUrl: `${req.protocol}://${req.get('host')}/uploads/${product.imagen}`,
+            categoryId: product.categoryId || 1,
+            stock: product.stock || 0,
             createdAt: product.createdAt,
             updatedAt: product.updatedAt
         }));
@@ -94,6 +96,8 @@ router.get('/products/:id', async (req, res) => {
             descripcion: product.descripcion,
             imagen: product.imagen,
             imageUrl: `${req.protocol}://${req.get('host')}/uploads/${product.imagen}`,
+            categoryId: product.categoryId || 1,
+            stock: product.stock || 0,
             createdAt: product.createdAt,
             updatedAt: product.updatedAt
         };
@@ -130,7 +134,9 @@ router.post('/products', upload.single('imagen'), productValidation, async (req,
             nombre,
             precio,
             descripcion,
-            imagen
+            imagen,
+            categoryId: categoryId || 1,
+            stock: stock || 0
         });
 
         await newProduct.save();
@@ -142,6 +148,8 @@ router.post('/products', upload.single('imagen'), productValidation, async (req,
             descripcion: newProduct.descripcion,
             imagen: newProduct.imagen,
             imageUrl: `${req.protocol}://${req.get('host')}/uploads/${newProduct.imagen}`,
+            categoryId: newProduct.categoryId || 1,
+            stock: newProduct.stock || 0,
             createdAt: newProduct.createdAt,
             updatedAt: newProduct.updatedAt
         };
@@ -286,7 +294,7 @@ router.delete('/products/:id', async (req, res) => {
 // GET /api/categories - Obtener categorías (simuladas basadas en productos)
 router.get('/categories', async (req, res) => {
     try {
-        // Como no tienes modelo de categorías, vamos a crear categorías genéricas
+        // categorías 
         const categories = [
             { id: 1, name: 'Todos' },
             { id: 2, name: 'Electrónica' },
