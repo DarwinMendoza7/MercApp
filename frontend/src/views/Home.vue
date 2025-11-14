@@ -30,6 +30,13 @@
         <!-- Filtros y búsqueda -->
         <section class="filters">
             <div class="container">
+                <div class="filter-header">
+                    <h3>Buscar y filtrar productos</h3>
+                    <router-link to="/product/new" class="btn btn-secondary">
+                        ➕ Agregar Producto
+                    </router-link>
+                </div>
+        
                 <div class="search-bar">
                     <input
                         v-model="searchQuery"
@@ -74,6 +81,7 @@
                         :key="product.id"
                         :product="product"
                         @added-to-cart="handleAddToCart"
+                        @deleted="handleDeleteProduct"
                     />
                 </div>
 
@@ -96,7 +104,7 @@ import { useCart } from '@/composables/useCart'
 const router = useRouter()
 
 // Composables
-const { products, categories, loading, error, fetchProducts, fetchCategories } = useProducts()
+const { products, categories, loading, error, fetchProducts, fetchCategories, deleteProduct } = useProducts()
 const { addToCart, getCartItemsCount } = useCart()
 
 // Estado local
@@ -115,7 +123,7 @@ const filteredProducts = computed(() => {
     // Filtrar por búsqueda
     if (searchQuery.value.trim()) {
         const query = searchQuery.value.toLowerCase()
-            filtered = filtered.filter(product =>
+        filtered = filtered.filter(product =>
             product.nombre.toLowerCase().includes(query) ||
             product.descripcion.toLowerCase().includes(query)
         )
@@ -136,6 +144,16 @@ const handleAddToCart = (product) => {
     addToCart(product)
     // Mostrar mensaje temporal (opcional)
     alert(`✅ ${product.nombre} agregado al carrito`)
+}
+
+const handleDeleteProduct = async (productId) => {
+    try{
+        await deleteProduct(productId)
+        alert('✅ Producto eliminado correctamente')
+    }catch (err){
+        alert('❌ Error al eliminar el producto')
+        console.error('Error:',err)
+    }
 }
 
 // Lifecycle
@@ -239,6 +257,17 @@ onMounted(() => {
     box-shadow: var(--box-shadow);
 }
 
+.filter-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.filter-header h3{
+    color: var(--dark-color);
+    font-size: 1.2rem;
+}
 .search-bar {
     margin-bottom: 1.5rem;
 }

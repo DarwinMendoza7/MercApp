@@ -130,13 +130,17 @@ router.post('/products', upload.single('imagen'), productValidation, async (req,
         const { nombre, precio, descripcion } = req.body;
         const imagen = req.file ? req.file.filename : 'default.png';
 
+        //Parsear categoryId y stockcomo números
+        const categoryId = req.body.categoryId ? parseInt(req.body.categoryId) : 1;
+        const stock = req.body.stock ? parseInt(req.body.stock) : 0;
+
         const newProduct = new Product({
             nombre,
             precio,
             descripcion,
             imagen,
-            categoryId: categoryId || 1,
-            stock: stock || 0
+            categoryId,
+            stock
         });
 
         await newProduct.save();
@@ -179,6 +183,15 @@ router.put('/products/:id', upload.single('imagen'), productValidation, async (r
         const { nombre, precio, descripcion } = req.body;
         const updateData = { nombre, precio, descripcion };
 
+        //Parsear categoryId y stock como números
+        if(req.body.categoryId){
+            updateData.categoryId = parseInt(req.body.categoryId);
+        }
+
+        if(req.body.stock !== undefined && req.body.stock !== null && req.body.stock !== ''){
+            updateData.stock = parseInt(req.body.stock);
+        }
+
         // Si se subió una nueva imagen
         if (req.file) {
             updateData.imagen = req.file.filename;
@@ -201,6 +214,8 @@ router.put('/products/:id', upload.single('imagen'), productValidation, async (r
             descripcion: updatedProduct.descripcion,
             imagen: updatedProduct.imagen,
             imageUrl: `${req.protocol}://${req.get('host')}/uploads/${updatedProduct.imagen}`,
+            categoryId: updatedProduct.categoryId || 1,
+            stock: updatedProduct.stock || 0,
             createdAt: updatedProduct.createdAt,
             updatedAt: updatedProduct.updatedAt
         };
@@ -227,6 +242,8 @@ router.patch('/products/:id', upload.single('imagen'), async (req, res) => {
         if (req.body.nombre) updateData.nombre = req.body.nombre;
         if (req.body.precio) updateData.precio = req.body.precio;
         if (req.body.descripcion) updateData.descripcion = req.body.descripcion;
+        if (req.body.categoryId) updateData.categoryId = req.body.categoryId;
+        if (req.body.stock !== undefined) updateData.stock = req.body.stock;
         if (req.file) updateData.imagen = req.file.filename;
 
         const updatedProduct = await Product.findByIdAndUpdate(
@@ -246,6 +263,8 @@ router.patch('/products/:id', upload.single('imagen'), async (req, res) => {
             descripcion: updatedProduct.descripcion,
             imagen: updatedProduct.imagen,
             imageUrl: `${req.protocol}://${req.get('host')}/uploads/${updatedProduct.imagen}`,
+            categoryId: updatedProduct.categoryId || 1,
+            stock: updatedProduct.stock || 0,
             createdAt: updatedProduct.createdAt,
             updatedAt: updatedProduct.updatedAt
         };

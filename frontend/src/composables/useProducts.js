@@ -43,10 +43,13 @@ export function useProducts() {
             const result = await fetchData(`${API_URL}/products/${id}`, {}, 1)
             product.value = result
             loading.value = false
+            return result
         } catch (err) {
             error.value = err.message || 'Error al cargar el producto'
             loading.value = false
+            product.value = null
             console.error('Error fetching product:', err)
+            throw err
         }
     }
 
@@ -106,8 +109,8 @@ export function useProducts() {
 
         try {
             const response = await fetch(`${API_URL}/products/${id}`, {
-                method: 'PUT',
-                body: formData
+            method: 'PUT',
+            body: formData
             })
 
             if (!response.ok) {
@@ -143,7 +146,7 @@ export function useProducts() {
 
         try {
             const response = await fetch(`${API_URL}/products/${id}`, {
-                method: 'DELETE'
+            method: 'DELETE'
             })
 
             if (!response.ok) {

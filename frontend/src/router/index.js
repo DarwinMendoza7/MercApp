@@ -5,6 +5,7 @@ import Home from '@/views/Home.vue'
 
 //Lazy loading para vistas secundarias
 const ProductDetail = () => import('@/views/ProductDetail.vue')
+const ProductForm = () => import('@/views/ProductForm.vue')
 const Cart = () => import('@/views/Cart.vue')
 const About = () => import('@/views/About.vue')
 const NotFound = () => import('@/views/NotFound.vue')
@@ -15,6 +16,18 @@ const routes = [
         name: 'home',
         component: Home,
         meta: { title: 'Inicio - MercApp' }
+    },
+    {
+        path: '/product/new',
+        name: 'product-create',
+        component: ProductForm,
+        meta: { title: 'Nuevo Producto - MercApp' }
+    },
+    {
+        path: '/product/:id/edit',
+        name: 'product-edit',
+        component: ProductForm,
+        meta: { title: 'Editar Producto - MercApp' }
     },
     {
         path: '/product/:id',

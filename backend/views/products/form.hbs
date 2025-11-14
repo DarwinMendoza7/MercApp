@@ -54,6 +54,33 @@
         placeholder="Describe el producto...">{{product.descripcion}}</textarea>
     </div>
 
+    <!-- Campo categoría -->
+    <div class="form group">
+        <label for="categoryId">Categoria *</label>
+        <select id="categoryId" name="categoryId" required>
+            <option value="">Selecciona una categoría</option>
+            <option value="1" {{#ifEquals product.categoryId 1}}selected{{/ifEquals}}>Todos</option>
+            <option value="2" {{#ifEquals product.categoryId 2}}selected{{/ifEquals}}>Electrónica</option>
+            <option value="3" {{#ifEquals product.categoryId 3}}selected{{/ifEquals}}>Hogar</option>
+            <option value="4" {{#ifEquals product.categoryId 4}}selected{{/ifEquals}}>Deportes</option>
+            <option value="5" {{#ifEquals product.categoryId 5}}selected{{/ifEquals}}>Ropa</option>
+        </select>
+    </div>
+
+    //Campo stock
+    <div class="form-group">
+        <label for="stock">Stock Disponible *</label>
+        <input
+        type="number"
+        id="stock"
+        name="stock"
+        value="{{#if product.stock}}{{product.stock}}{{else}}0{{/if}}"
+        min="0"
+        required
+        placeholder="Ej:50">
+        <small>Cantidad de unidades disponibles</small>
+    </div>
+
     <div class="form-group">
         <label for="imagen">Imagen del Producto</label>
         {{#if product.imagen}}

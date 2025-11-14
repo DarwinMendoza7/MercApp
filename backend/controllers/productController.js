@@ -38,14 +38,16 @@ exports.createProduct = async (req, res) => {
     }
 
     try {
-        const { nombre, precio, descripcion } = req.body;
+        const { nombre, precio, descripcion, categoryId, stock } = req.body;
         const imagen = req.file ? req.file.filename : 'default.jpg';
 
         const product = new Product({
             nombre,
             precio,
             descripcion,
-            imagen
+            imagen,
+            categoryId: categoryId ? parseInt(categoryId) : 1,
+            stock: stock ? parseInt(stock) : 0
         });
 
         await product.save();
@@ -90,7 +92,7 @@ exports.updateProduct = async (req, res) => {
     }
 
     try{
-        const { nombre, precio, descripcion } = req.body;
+        const { nombre, precio, descripcion, categoryId, stock } = req.body;
         const product = await Product.findById(req.params.id);
 
         if(!product){
@@ -110,6 +112,8 @@ exports.updateProduct = async (req, res) => {
         product.nombre = nombre;
         product.precio = precio;
         product.descripcion = descripcion;
+        product.categoryId = categoryId ? parseInt(categoryId) : 1;
+        product.stock = stock ? parseInt(stock) : 0;
         if(req.file){
             product.imagen = req.file.filename;
         }

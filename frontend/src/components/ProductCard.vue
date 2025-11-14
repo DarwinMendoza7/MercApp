@@ -28,6 +28,23 @@
                 <span v-if="isOutOfStock">Sin stock</span>
                 <span v-else>🛒 Agregar</span>
             </button>
+
+            <div class="admin-actions">
+                <router-link
+                    :to="`/product/${product.id}/edit`"
+                    class="btn-icon btn-edit"
+                    title="Editar producto"
+                >
+                    ✏️
+                </router-link>
+                <button
+                    @click.stop="handleDelete"
+                    class="btn-icon btn-delete"
+                    title="Eliminar producto"
+                >
+                    🗑️
+                </button>    
+            </div>
         </div>
     </div>
 </template>
@@ -47,7 +64,7 @@ const props = defineProps({
 })
 
 // Emits
-const emit = defineEmits(['added-to-cart'])
+const emit = defineEmits(['added-to-cart', 'deleted'])
 
 // Computed
 const isOutOfStock = computed(() => {
@@ -61,6 +78,14 @@ const handleAddToCart = () => {
     }
 }
 
+const handleDelete = () => {
+    console.log('Clic en eliminar, producto:', props.product) //Debug
+    const confirmed = confirm(`¿Estás seguro de eliminar "${props.product.nombre}"?`)
+    if(confirmed){
+        console.log('Confirmado, emitiendo evento deleted con id:',props.product.id)//Debug
+        emit('deleted',props.product.id)
+    }
+}
 const truncateDescription = (text, maxLength) => {
     if (!text) return ''
     if (text.length <= maxLength) return text
